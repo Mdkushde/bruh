@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="mn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сонсогдоогүй Хүмүүсийн Дуу Хоолой — Нэргүй Захидал & Орон Зай</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Mongolian fallback support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            void: '#050811',
+            abyss: '#0a1124',
+            trench: '#111d3a',
+            sapphire: '#182b56',
+            skywave: '#38bdf8',
+            azure: '#60a5fa',
+          },
+          animation: {
+            'pulse-slow': 'pulseSlow 5s ease-in-out infinite',
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.35s ease-out forwards',
+          },
+          keyframes: {
+            pulseSlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.85', transform: 'scale(1.04)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       THEME VARIABLES & CUSTOM DESIGN TOKENS
+       Default: Black (#050811) + Deep Midnight / Dark Blue (#0a1124, #111d3a)
+       Supports: Dark Mode (default), Light Mode, Warm Night Mode
+       ========================================================================= */
+    :root {
+      --bg-primary: #050811;
+      --bg-secondary: #0a1124;
+      --bg-card: rgba(13, 23, 48, 0.78);
+      --bg-card-hover: rgba(19, 34, 70, 0.92);
+      --bg-input: rgba(6, 12, 26, 0.85);
+      --border-subtle: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.38);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #60a5fa;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --orb-1: rgba(29, 78, 216, 0.24);
+      --orb-2: rgba(14, 165, 233, 0.16);
+      --brightness-filter: brightness(1);
+    }
+
+    body.theme-light {
+      --bg-primary: #edf3fb;
+      --bg-secondary: #dde8f7;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --bg-input: rgba(241, 245, 249, 0.95);
+      --border-subtle: rgba(30, 64, 175, 0.16);
+      --border-strong: rgba(2, 132, 199, 0.42);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #0284c7;
+      --accent-secondary: #1d4ed8;
+      --accent-glow: rgba(2, 132, 199, 0.18);
+      --orb-1: rgba(59, 130, 246, 0.18);
+      --orb-2: rgba(14, 165, 233, 0.14);
+    }
+
+    body.theme-warm {
+      --bg-primary: #09070d;
+      --bg-secondary: #141024;
+      --bg-card: rgba(24, 19, 43, 0.82);
+      --bg-card-hover: rgba(34, 27, 59, 0.94);
+      --bg-input: rgba(11, 9, 20, 0.88);
+      --border-subtle: rgba(251, 191, 36, 0.18);
+      --border-strong: rgba(245, 158, 11, 0.42);
+      --text-primary: #fef3c7;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #fbbf24;
+      --accent-secondary: #60a5fa;
+      --accent-glow: rgba(251, 191, 36, 0.22);
+      --orb-1: rgba(30, 58, 138, 0.28);
+      --orb-2: rgba(217, 119, 6, 0.15);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient deep dark-blue background canvas */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, var(--orb-1), transparent 48%),
+        radial-gradient(circle at 85% 22%, var(--orb-2), transparent 45%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 55%, var(--bg-primary) 100%);
+      transition: background 0.4s ease;
+    }
+
+    .subtle-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
+    }
+
+    /* Dynamic Screen Brightness Overlay (controlled by Brightness slider + Notebook Sync) */
+    #brightnessOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      background-color: #02040a;
+      opacity: 0;
+      transition: opacity 0.18s ease, background-color 0.3s ease;
+    }
+
+    /* Glassmorphism surface */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.3s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: var(--border-strong);
+    }
+
+    .letter-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.55), 0 0 24px -8px var(--accent-glow);
+    }
+
+    /* Custom Range Sliders for Brightness & Volume */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px var(--accent-glow);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    /* Styled inputs & selects */
+    .studio-input {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .studio-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* Audio wave equalizer bars */
+    .wave-bar {
+      width: 4px;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .wave-active .wave-bar:nth-child(1) { animation: eqBounce 0.85s ease-in-out infinite; }
+    .wave-active .wave-bar:nth-child(2) { animation: eqBounce 0.65s ease-in-out 0.15s infinite; }
+    .wave-active .wave-bar:nth-child(3) { animation: eqBounce 0.95s ease-in-out 0.3s infinite; }
+    .wave-active .wave-bar:nth-child(4) { animation: eqBounce 0.72s ease-in-out 0.1s infinite; }
+    .wave-active .wave-bar:nth-child(5) { animation: eqBounce 0.8s ease-in-out 0.25s infinite; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.48);
+    }
+  </style>
+</head>
+<body class="theme-dark selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Ambient Background Layers -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="subtle-grid" aria-hidden="true"></div>
+
+  <!-- Screen Brightness Dimming Overlay (controlled by Brightness Slider 0%-100%) -->
+  <div id="brightnessOverlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       TOP NAVIGATION & ACCOUNT / THEME / AUDIO BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] backdrop-blur-xl bg-[var(--bg-primary)]/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <!-- Brand Identity -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500/25 via-blue-600/25 to-indigo-950 border border-sky-400/40 flex items-center justify-center shadow-lg shadow-sky-950/50 group-hover:scale-105 transition-transform">
+            <!-- Inline SVG Voice / Soundwave Icon -->
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0-6 6v3a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm sm:text-base tracking-tight text-[var(--text-primary)]">
+                Сонсогдоогүй Хүмүүсийн Дуу Хоолой
+              </span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                Нэргүй Орон Зай
+              </span>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)] hidden sm:block">
+              Хар ба гүн хөх орон зай • Нэргүй захидал, заавар, санал хүсэлт
+            </p>
+          </div>
+        </a>
+
+        <!-- Quick Section Navigation -->
+        <nav class="hidden xl:flex items-center gap-1 text-xs font-medium">
+          <a href="#controls-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Гэрэл &amp; Дуу</a>
+          <a href="#guide-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Заавар &amp; Видео</a>
+          <a href="#composer-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Захидал Бичих</a>
+          <a href="#letters-feed-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Захидлууд</a>
+          <a href="#feedback-section" class="px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-sky-400 hover:bg-sky-500/10 transition">Санал &amp; Оноо</a>
+        </nav>
+
+        <!-- Right Controls: Points Pill, Quick Theme Toggle, Auth Button -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Points Counter Badge -->
+          <a href="#feedback-section" title="Таны одоогийн оноо" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-panel text-xs font-semibold border-sky-400/30 hover:border-sky-400">
+            <span class="text-amber-400">★</span>
+            <span id="headerPointsValue" class="text-[var(--text-primary)]">25</span>
+            <span class="text-[var(--text-secondary)] hidden sm:inline">оноо</span>
+          </a>
+
+          <!-- Fast Theme Cycle Button -->
+          <button id="quickThemeBtn" type="button" title="Горим солих (Хар Хөх / Цайвар / Дулаан)" class="p-2 rounded-xl glass-panel text-[var(--text-primary)] hover:border-sky-400 transition cursor-pointer" aria-label="Горим солих">
+            <svg id="quickThemeIcon" class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <!-- Login / Account Button (1t: Google / Facebook / iCloud) -->
+          <button id="openAuthModalBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-900/50 transition cursor-pointer">
+            <span id="authProviderDot" class="w-2 h-2 rounded-full bg-emerald-300 hidden"></span>
+            <span id="authBtnLabel">Нэвтрэх</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+
+    <!-- =====================================================================
+         HERO BANNER & LIVE NOTEBOOK / LIGHT / SOUND SYNC BAR (7t)
+         ===================================================================== -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-500/15 blur-3xl pointer-events-none animate-pulse-slow"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-blue-700/20 blur-3xl pointer-events-none animate-float-slow"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-medium">
+            <span>●</span>
+            <span>Аюулгүй • Нэргүй • Сонсогдоогүй дуу хоолойд зориулав</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Сонсогдоогүй хүмүүсийн
+            <span class="bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
+              дуу хоолой
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+            Дотооддоо хадгалж яваа бодол, гэр бүл, хайр сэтгэл, сургууль, ажил амьдрал болон сэтгэл зүйн асуудлаа нэрээ нууцлан хуваалцах тайван орон зай. Гэрэл, дуу, өнгөний тохиргоо болон нөүтбүүкийн холбоос бүгд нэг дороос ажиллана.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#composer-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-950/60 transition">
+              <span>✉ Нэргүй захидал бичих</span>
+            </a>
+            <a href="#guide-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold glass-panel text-[var(--text-primary)] hover:border-sky-400 transition">
+              <span>▶ Заавар &amp; Бичлэг үзэх</span>
+            </a>
+            <button id="heroAuthTrigger" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium border border-[var(--border-strong)] text-sky-300 hover:bg-sky-500/10 transition cursor-pointer">
+              <span>Google / FB / iCloud</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Notebook Light & Sound Sync Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-[var(--bg-input)] border border-[var(--border-subtle)] p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div>
+                  <h2 class="text-sm font-bold text-[var(--text-primary)]">Нөүтбүүк • Гэрэл • Дуу Холбоос</h2>
+                  <p class="text-[11px] text-[var(--text-secondary)]">Төхөөрөмжийн гэрэл, дуу ба горимын синк</p>
+                </div>
+              </div>
+              <button id="syncNotebookBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 transition cursor-pointer">
+                Синк хийх
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Нөүтбүүк / Дэлгэц</div>
+                <div id="syncDeviceStatus" class="font-semibold text-emerald-400">Холбогдсон (PC / Web)</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Гэрлийн түвшин</div>
+                <div id="syncBrightnessText" class="font-semibold text-sky-400">85% • Хар Хөх</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Дууны түвшин</div>
+                <div id="syncVolumeText" class="font-semibold text-blue-400">65% • Идэвхтэй</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                <div class="text-[var(--text-muted)] mb-1">Хэрэглэгчийн төлөв</div>
+                <div id="syncUserText" class="font-semibold text-amber-300 truncate">Зочин (Нэргүй горим)</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1 text-[11px] text-[var(--text-secondary)]">
+              <span id="syncLastUpdated">Сүүлд синклэсэн: Дөнгөж сая</span>
+              <button id="testLightSoundPulseBtn" type="button" class="text-sky-400 hover:underline font-medium cursor-pointer">
+                Гэрэл &amp; Дуу тест ажиллуулах
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
